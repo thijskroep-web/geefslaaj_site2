@@ -1,0 +1,1418 @@
+.voting-page {
+  --green-main: #59b362;
+  --green-dark: #3e8647;
+  --yellow-accent: #ffe15d;
+  --black-main: #222;
+  --white-main: #ffffff;
+  --gray-light: #f3f4f6;
+
+  --border: #d9d9d9;
+  --muted: #6b7280;
+
+  height: 100vh;
+  overflow: hidden;
+
+  padding-top: 90px;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 40px;
+
+  background:
+    linear-gradient(
+      160deg,
+      var(--green-main) 0%,
+      var(--gray-light) 100%
+    );
+}
+
+.voting-container {
+  height: calc(100vh - var(--navbar-height));
+  overflow: hidden;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.voting-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.voting-header h1 {
+  margin: 0;
+
+  font-size: 2rem;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.voting-header h1::before,
+.voting-header h1::after {
+  content: "🥬";
+}
+
+/* Controls */
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.controls input,
+.controls select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* Layout */
+
+.banner-layout {
+  display: flex;
+  gap: 2rem;
+  flex: 1;
+  overflow: hidden;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+
+  gap: 2rem;
+
+  background: rgba(255,255,255,0.95);
+
+  border-radius: 16px;
+  padding: 1.5rem;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+
+  overflow: hidden;
+}
+
+/* Banners */
+
+.side-banner {
+  width: 160px;
+  min-width: 160px;
+
+  border-radius: 16px;
+  padding: 1rem;
+
+  color: #033d03;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.left-banner {
+  background:
+    linear-gradient(
+      180deg,
+      #e7d90e,
+      #69b969
+    );
+}
+
+.right-banner {
+  background:
+    linear-gradient(
+      180deg,
+      #69b969,
+      #e7d90e
+    );
+}
+
+/* Links */
+
+.left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.searchbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.searchbar input {
+  flex: 1;
+  padding: 10px;
+
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Songlijst */
+
+.songlist {
+  flex: 1;
+
+  overflow-y: auto;
+
+  background: white;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  padding: 10px;
+}
+
+/* Songkaart */
+
+.song-card {
+  display: flex;
+  align-items: center;
+
+  gap: 1rem;
+
+  padding: 10px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.song-card:hover {
+  background: #f9fafb;
+}
+
+.song-card .info {
+  flex: 1;
+}
+
+.song-card .title {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.song-card .artist {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Cover */
+
+.cover {
+  width: 70px;
+  height: 70px;
+
+  border-radius: 8px;
+
+  object-fit: cover;
+}
+
+.cover.playing {
+  animation: spin 4s linear infinite;
+}
+
+/* Rechts */
+
+.right {
+  width: 380px;
+
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+  color: var(--black-main);
+  background: white;
+
+  padding: 12px;
+}
+
+.right h2 {
+  color: var(--black-main);
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.selectedlist {
+  flex: 1;
+
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+/* Geselecteerd */
+
+.selected {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px;
+
+  border-radius: 10px;
+
+  border: 1px solid var(--green-main);
+
+  background: #fafff5;
+}
+
+.selected .pos {
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.selected .info {
+  flex: 1;
+}
+
+.selected button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Buttons */
+
+.btn {
+  border: none;
+
+  background: var(--green-main);
+  color: white;
+
+  border-radius: 8px;
+
+  padding: 8px 12px;
+
+  cursor: pointer;
+}
+
+.btn:hover:not(.disabled) {
+  background: var(--green-dark);
+}
+
+.btn.disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.submit-row {
+  margin-top: 12px;
+}
+
+.submit-btn {
+  width: 100%;
+
+  background: var(--green-main);
+  color: white;
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 12px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: var(--green-dark);
+}
+
+/* Quote */
+
+.quote-banner {
+  text-align: center;
+}
+
+.quote-img {
+  width: 100px;
+  height: 100px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  margin-bottom: 10px;
+}
+
+.quote-text {
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.quote-author {
+  font-weight: bold;
+}
+
+/* Popups */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.6);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 10000;
+}
+
+.popup-window {
+  width: 400px;
+  max-width: 95%;
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  text-align: center;
+}
+
+.popup-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.close-popup {
+  margin-top: 10px;
+
+  border: none;
+
+  background: var(--green-main);
+  color: white;
+
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+/* Bedankt */
+
+.thankyou {
+  max-width: 500px;
+
+  margin: 100px auto;
+
+  text-align: center;
+
+  background: white;
+
+  border-radius: 16px;
+
+  padding: 2rem;
+
+  color: var(--green-dark);
+}
+
+.thankyou::after {
+  content: "🐱🥬";
+
+  display: block;
+
+  margin-top: 20px;
+
+  font-size: 2rem;
+}
+
+/* Animaties */
+
+.dancing-cat,
+.dancing-slaaj {
+  font-size: 3rem;
+
+  animation: dance 1.5s infinite ease-in-out;
+}
+
+@keyframes dance {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-10px) rotate(-10deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+
+  75% {
+    transform: translateY(-10px) rotate(-5deg);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsief */
+
+@media (max-width: 1200px) {
+
+  .side-banner {
+    display: none;
+  }
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .voting-header {
+    flex-direction: column;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .song-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.submit-popup {
+  color: var(--black-main);
+}
+
+.submit-popup > p {
+  margin: 8px 0 20px;
+  color: var(--muted);
+}
+
+.submit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  margin-bottom: 14px;
+
+  color: var(--black-main);
+  font-weight: 700;
+  text-align: left;
+}
+
+.submit-field input {
+  width: 100%;
+  padding: 11px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  color: var(--black-main);
+  background: white;
+}
+
+.submit-popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.submit-popup-actions .submit-btn,
+.submit-popup-actions .close-popup {
+  width: auto;
+  margin: 0;
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* =========================================================
+   VOTING - VISUELE VERBETERINGEN
+   ========================================================= */
+
+
+/* =========================================================
+   1. VRAAGTEKENKNOP ONDER QUOTE
+   ========================================================= */
+
+   .quote-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    gap: 10px;
+  }
+  
+  .mystery-btn {
+    position: relative;
+  
+    width: 48px;
+    height: 48px;
+  
+    margin-top: 18px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+  
+    background: #ffffff;
+  
+    color: #e83e67;
+  
+    font-size: 25px;
+    font-weight: 900;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 6px 14px rgba(0, 0, 0, 0.22),
+      0 2px 4px rgba(0, 0, 0, 0.12);
+  
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .mystery-btn:hover {
+    transform: translateY(-3px) scale(1.08);
+  
+    background: #fff8fa;
+  
+    box-shadow:
+      0 10px 20px rgba(0, 0, 0, 0.28);
+  }
+  
+  .mystery-btn:active {
+    transform: scale(0.96);
+  }
+  
+  
+  /* =========================================================
+     2. "600 NUMMERS" GOED LEESBAAR
+     ========================================================= */
+  
+  .resultcount {
+    flex-shrink: 0;
+  
+    padding: 8px 10px;
+  
+    color: #555b60;
+  
+    font-size: 0.82rem;
+    font-weight: 700;
+  
+    white-space: nowrap;
+  }
+  
+  
+  /* =========================================================
+     3. PREVIEWKNOP
+     ========================================================= */
+  
+  .preview-control {
+    margin-top: 7px;
+  }
+  
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-width: 90px;
+  
+    padding: 7px 11px;
+  
+    border: none;
+    border-radius: 8px;
+  
+    background: #55b864;
+  
+    color: #ffffff;
+  
+    font-size: 0.78rem;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 3px 8px rgba(0, 0, 0, 0.12);
+  
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  .play-btn:hover {
+    background: #3e9d4d;
+  
+    transform: translateY(-1px);
+  
+    box-shadow:
+      0 5px 10px rgba(0, 0, 0, 0.16);
+  }
+  
+  .play-btn.playing {
+    background: #f4bc42;
+  
+    color: #222222;
+  }
+  
+  
+  /* =========================================================
+     4. ZIJBANNERS NETJES VERDELEN
+     ========================================================= */
+  
+  .side-banner {
+    width: 165px;
+    min-width: 165px;
+  
+    padding: 20px 14px;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 24px;
+  
+    overflow: hidden;
+  
+    box-sizing: border-box;
+  }
+  
+  .side-banner .ad-content {
+    width: 100%;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    gap: 12px;
+  
+    padding: 0;
+  
+    text-align: center;
+  }
+  
+  .side-banner h3 {
+    margin: 0;
+  
+    color: #133c20;
+  
+    font-size: 1rem;
+    font-weight: 900;
+  
+    line-height: 1.25;
+  }
+  
+  .side-banner p {
+    margin: 0;
+  
+    color: #23412a;
+  
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  
+  
+  /* Quote iets luchtiger */
+  
+  .quote-img {
+    width: 100px;
+    height: 100px;
+  
+    margin: 6px 0;
+  
+    border: 4px solid white;
+    border-radius: 50%;
+  
+    object-fit: cover;
+  
+    box-shadow:
+      0 5px 12px rgba(0, 0, 0, 0.22);
+  }
+  
+  .quote-text {
+    margin-top: 5px;
+  
+    color: #24352a;
+  
+    font-size: 0.84rem;
+    line-height: 1.4;
+  
+    text-align: center;
+  }
+  
+  .quote-author {
+    color: #173d21;
+  
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  
+  
+  /* =========================================================
+     RECHTER BANNER
+     ========================================================= */
+  
+  .right-banner {
+    justify-content: center;
+  
+    gap: 28px;
+  
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+  
+  .animation-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    gap: 13px;
+  }
+  
+  .animation-banner .dancing-cat {
+    margin-bottom: 6px;
+  }
+  
+  .animation-banner h3 {
+    width: 100%;
+  
+    margin: 0;
+  
+    text-align: center;
+  
+    line-height: 1.25;
+  }
+  
+  .animation-banner p {
+    width: 100%;
+  
+    margin: 0;
+  
+    text-align: center;
+  
+    line-height: 1.45;
+  }
+  
+  
+  /* Afbeelding onderaan rechterbanner */
+  
+  .clickable-collection-img {
+    display: block;
+  
+    width: 125px;
+    max-width: 100%;
+    height: auto;
+  
+    margin: 8px auto 0;
+  
+    border-radius: 10px;
+  
+    object-fit: contain;
+  
+    cursor: pointer;
+  
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  .clickable-collection-img:hover {
+    transform: scale(1.05);
+  
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.22);
+  }
+  
+  
+  /* =========================================================
+     5. POPUPS ALGEMEEN
+     ========================================================= */
+  
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+  
+    z-index: 10000;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 20px;
+  
+    background: rgba(0, 0, 0, 0.62);
+  
+    backdrop-filter: blur(3px);
+  }
+  
+  .popup-window {
+    width: min(440px, 92vw);
+    max-height: 88vh;
+  
+    overflow-y: auto;
+  
+    padding: 24px;
+  
+    border-radius: 20px;
+  
+    background: #ffffff;
+  
+    color: #222222;
+  
+    text-align: center;
+  
+    box-shadow:
+      0 22px 60px rgba(0, 0, 0, 0.38);
+  }
+  
+  
+  /* ALLE TEKST IN DE POPUP DONKER */
+  
+  .popup-window h2,
+  .popup-window h3,
+  .popup-window p,
+  .popup-window label {
+    color: #222222;
+  }
+  
+  .popup-window h2 {
+    margin: 0 0 18px;
+  
+    font-size: 1.7rem;
+    font-weight: 900;
+  }
+  
+  
+  /* Trek-een-bak afbeelding */
+  
+  .popup-window:not(.shop) .popup-img {
+    display: block;
+  
+    width: 100%;
+    max-height: 500px;
+  
+    margin: 0 auto 18px;
+  
+    border-radius: 14px;
+  
+    object-fit: contain;
+  }
+  
+  
+  /* Sluiten-knop */
+  
+  .close-popup {
+    margin-top: 14px;
+  
+    padding: 10px 20px;
+  
+    border: none;
+    border-radius: 10px;
+  
+    background: #55b864;
+  
+    color: #ffffff !important;
+  
+    font-size: 0.95rem;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  .close-popup:hover {
+    background: #3e9d4d;
+  
+    transform: translateY(-1px);
+  }
+  
+  
+  /* =========================================================
+     6. WEBSHOP / ZONNEBRILLEN POPUP
+     ========================================================= */
+  
+  .popup-window.shop {
+    width: min(600px, 92vw);
+    max-height: 85vh;
+  
+    padding: 26px;
+  
+    overflow-y: auto;
+  }
+  
+  .popup-window.shop h2 {
+    margin-bottom: 18px;
+  
+    color: #222222;
+  
+    text-align: center;
+  }
+  
+  
+  /* Zonnebrillen naast elkaar */
+  
+  .shop-grid {
+    display: grid;
+  
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  
+    gap: 18px;
+  
+    width: 100%;
+  
+    margin-top: 10px;
+  }
+  
+  .shop-item {
+    min-width: 0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 12px;
+  
+    border: 1px solid #ececec;
+    border-radius: 14px;
+  
+    background: #fafafa;
+  }
+  
+  .shop-item img,
+  .popup-window.shop .popup-img {
+    display: block;
+  
+    width: 100%;
+    max-width: 220px;
+    height: 170px;
+  
+    margin: 0 auto;
+  
+    border-radius: 10px;
+  
+    object-fit: contain;
+  
+    background: #ffffff;
+  }
+  
+  
+  /* Tekst onder zonnebrillen */
+  
+  .shop-footer {
+    margin: 20px 0 5px;
+  
+    color: #555555 !important;
+  
+    font-size: 0.95rem;
+    font-style: italic;
+  
+    text-align: center;
+  }
+  
+  
+  /* =========================================================
+     EXTRA - LIJST & ZOEKBALK NET IETS STRAKKER
+     ========================================================= */
+  
+  .searchbar {
+    display: flex;
+    align-items: center;
+  
+    gap: 10px;
+  
+    margin-bottom: 10px;
+  }
+  
+  .searchbar input {
+    min-width: 0;
+  
+    flex: 1;
+  
+    padding: 10px 12px;
+  
+    border: 1px solid #d6d9dc;
+    border-radius: 9px;
+  
+    background: white;
+  
+    color: #333333;
+  
+    outline: none;
+  }
+  
+  .searchbar input:focus {
+    border-color: #59b362;
+  
+    box-shadow:
+      0 0 0 3px rgba(89, 179, 98, 0.13);
+  }
+  
+  
+  /* =========================================================
+     MOBIEL
+     ========================================================= */
+  
+  @media (max-width: 600px) {
+    .popup-window.shop {
+      width: 94vw;
+    }
+  
+    .shop-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .shop-item img,
+    .popup-window.shop .popup-img {
+      max-width: 190px;
+      height: 145px;
+    }
+  }
+
+/* =========================================
+   STEMMEN - RESPONSIVE LAYOUT
+========================================= */
+
+.voting-page {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    calc(var(--navbar-height) + 12px)
+    16px
+    12px;
+}
+
+.voting-container {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.voting-page .banner-layout {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  gap: 18px;
+
+  overflow: hidden;
+}
+
+.voting-page .layout {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: row;
+
+  gap: 18px;
+  overflow: hidden;
+}
+
+.voting-page .left {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.voting-page .right {
+  flex: 0 0 350px;
+  width: 350px;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.voting-page .songlist,
+.voting-page .selectedlist {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.mobile-toplist-toggle {
+  display: none;
+}
+
+/* =========================================
+   BANNERS EERDER VERBERGEN
+========================================= */
+
+@media (max-width: 1400px) {
+  .voting-page .side-banner {
+    display: none;
+  }
+
+  .voting-page .banner-layout {
+    gap: 0;
+  }
+}
+
+/* =========================================
+   SMALLERE DESKTOP / TABLET
+   KOLOMMEN BLIJVEN NAAST ELKAAR
+========================================= */
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .voting-page .layout {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .voting-page .right {
+    flex-basis: 300px;
+    width: 300px;
+  }
+}
+
+/* =========================================
+   MOBIEL
+   SONGS VOLLEDIG ZICHTBAAR
+========================================= */
+
+@media (max-width: 700px) {
+  .voting-page {
+    padding:
+      calc(var(--navbar-height) + 6px)
+      6px
+      6px;
+  }
+
+  .voting-page .side-banner {
+    display: none;
+  }
+
+  .voting-page .banner-layout {
+    display: flex;
+    min-height: 0;
+  }
+
+  .voting-page .layout {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+    padding: 8px;
+
+    border-radius: 12px;
+  }
+
+  .voting-page .left {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+
+    padding-bottom: 64px;
+  }
+
+  .voting-page .searchbar {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .voting-page .searchbar input {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .voting-page .resultcount {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .voting-page .songlist {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .voting-page .song-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 8px;
+    padding: 10px 4px;
+  }
+
+  .voting-page .song-card .cover {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .voting-page .song-card .info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .voting-page .song-card .btn {
+    flex-shrink: 0;
+    padding: 8px;
+    font-size: 0.75rem;
+  }
+
+  /* VASTE BALK ONDERAAN */
+
+  .mobile-toplist-toggle {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 52px;
+    padding: 12px 14px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #3e8647;
+    color: white;
+
+    font-size: 0.85rem;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+      0 5px 18px rgba(0, 0, 0, 0.22);
+  }
+
+  /* TOPLIJST ALS UITKLAPPANEEL */
+
+  .voting-page .right {
+    position: absolute;
+
+    left: 8px;
+    right: 8px;
+    bottom: 68px;
+
+    z-index: 40;
+
+    width: auto;
+    height: min(65dvh, 580px);
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 14px;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 16px;
+
+    background: white;
+
+    box-shadow:
+      0 -10px 35px rgba(0, 0, 0, 0.2);
+
+    visibility: hidden;
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    pointer-events: none;
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .voting-page .right.mobile-open {
+    visibility: visible;
+    opacity: 1;
+
+    transform: translateY(0);
+
+    pointer-events: auto;
+  }
+
+  .voting-page .right h2 {
+    flex-shrink: 0;
+    font-size: 1.05rem;
+  }
+
+  .voting-page .selectedlist {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .voting-page .submit-row {
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+
+  .voting-page .submit-btn {
+    padding: 12px;
+  }
+}  

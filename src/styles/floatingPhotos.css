@@ -1,0 +1,471 @@
+/* =========================================
+   GEEF SLAAJ - FLOATING PHOTOS
+========================================= */
+
+.floating-photos {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   BASIS FOTO
+========================================= */
+
+.floating-photo {
+  position: absolute;
+
+  overflow: hidden;
+
+  border: 6px solid rgba(248, 242, 230, 0.9);
+  border-radius: 16px;
+
+  background: #f8f2e6;
+
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.35),
+    0 5px 14px rgba(0, 0, 0, 0.18);
+
+  opacity: 0.96;
+
+  transform-origin: center;
+
+  transition:
+    opacity 0.8s ease,
+    box-shadow 0.3s ease;
+}
+
+.floating-photo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* =========================================
+   LINKSBOVEN
+========================================= */
+
+.floating-photo:nth-child(1) {
+  width: 220px;
+  height: 270px;
+
+  left: 30px;
+  top: 60px;
+
+  animation:
+    floatingPhoto1 7s ease-in-out infinite;
+}
+
+
+/* =========================================
+   LINKSMIDDEN
+
+   Deze staat expres flink naar binnen.
+========================================= */
+
+.floating-photo:nth-child(2) {
+  width: 185px;
+  height: 220px;
+
+  left: 260px;
+  top: 270px;
+
+  animation:
+    floatingPhoto2 8s ease-in-out infinite;
+}
+
+
+/* =========================================
+   LINKSONDER
+
+   Meer naar buiten en voldoende hoog
+   zodat de kat er niet doorheen loopt.
+========================================= */
+
+.floating-photo:nth-child(3) {
+  width: 225px;
+  height: 165px;
+
+  left: 70px;
+  bottom: 190px;
+
+  animation:
+    floatingPhoto3 7.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   RECHTSBOVEN
+========================================= */
+
+.floating-photo:nth-child(4) {
+  width: 270px;
+  height: 190px;
+
+  right: 30px;
+  top: 70px;
+
+  animation:
+    floatingPhoto4 7.3s ease-in-out infinite;
+}
+
+
+/* =========================================
+   RECHTSMIDDEN
+
+   Gespiegeld tegenover foto 2.
+========================================= */
+
+.floating-photo:nth-child(5) {
+  width: 185px;
+  height: 220px;
+
+  right: 260px;
+  top: 270px;
+
+  animation:
+    floatingPhoto5 8.2s ease-in-out infinite;
+}
+
+
+/* =========================================
+   RECHTSONDER
+
+   Buiten kattenroute.
+========================================= */
+
+.floating-photo:nth-child(6) {
+  width: 225px;
+  height: 165px;
+
+  right: 70px;
+  bottom: 190px;
+
+  animation:
+    floatingPhoto6 7.8s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ZWEVENDE ANIMATIES
+========================================= */
+
+@keyframes floatingPhoto1 {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-6deg);
+  }
+
+  50% {
+    transform:
+      translateY(-10px)
+      rotate(-4deg);
+  }
+}
+
+
+@keyframes floatingPhoto2 {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      translateX(0)
+      rotate(5deg);
+  }
+
+  50% {
+    transform:
+      translateY(-13px)
+      translateX(6px)
+      rotate(3deg);
+  }
+}
+
+
+@keyframes floatingPhoto3 {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-4deg);
+  }
+
+  50% {
+    transform:
+      translateY(-9px)
+      rotate(-2deg);
+  }
+}
+
+
+@keyframes floatingPhoto4 {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(6deg);
+  }
+
+  50% {
+    transform:
+      translateY(-10px)
+      rotate(4deg);
+  }
+}
+
+
+@keyframes floatingPhoto5 {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      translateX(0)
+      rotate(-5deg);
+  }
+
+  50% {
+    transform:
+      translateY(-13px)
+      translateX(-6px)
+      rotate(-3deg);
+  }
+}
+
+
+@keyframes floatingPhoto6 {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(4deg);
+  }
+
+  50% {
+    transform:
+      translateY(-9px)
+      rotate(2deg);
+  }
+}
+
+
+/* =========================================
+   CENTRALE CONTENT
+
+   Blijft altijd boven de foto's.
+========================================= */
+
+.hero-content {
+  position: relative;
+
+  z-index: 20;
+}
+
+
+/* =========================================
+   KAT
+
+   De kat staat vóór de foto's, maar de
+   onderste fotoposities blijven bovendien
+   fysiek buiten de looproute.
+========================================= */
+
+.mascot-cat {
+  z-index: 30;
+}
+
+
+/* =========================================
+   MIDDELGROTE SCHERMEN
+========================================= */
+
+@media (max-width: 1300px) {
+
+  .floating-photo:nth-child(1) {
+    width: 190px;
+    height: 240px;
+
+    left: 20px;
+  }
+
+  .floating-photo:nth-child(2) {
+    width: 160px;
+    height: 200px;
+
+    left: 210px;
+    top: 285px;
+  }
+
+  .floating-photo:nth-child(3) {
+    width: 190px;
+    height: 145px;
+
+    left: 45px;
+    bottom: 180px;
+  }
+
+  .floating-photo:nth-child(4) {
+    width: 190px;
+    height: 240px;
+
+    right: 20px;
+  }
+
+  .floating-photo:nth-child(5) {
+    width: 160px;
+    height: 200px;
+
+    right: 210px;
+    top: 285px;
+  }
+
+  .floating-photo:nth-child(6) {
+    width: 190px;
+    height: 145px;
+
+    right: 45px;
+    bottom: 180px;
+  }
+}
+
+
+/* =========================================
+   KLEINERE LAPTOPS / TABLETS
+
+   Meer ruimte rondom de centrale titel.
+========================================= */
+
+@media (max-width: 1050px) {
+
+  .floating-photo:nth-child(1) {
+    width: 150px;
+    height: 195px;
+
+    left: 15px;
+    top: 35px;
+  }
+
+  .floating-photo:nth-child(2) {
+    width: 135px;
+    height: 170px;
+
+    left: 145px;
+    top: 290px;
+  }
+
+  .floating-photo:nth-child(3) {
+    width: 160px;
+    height: 120px;
+
+    left: 20px;
+    bottom: 165px;
+  }
+
+  .floating-photo:nth-child(4) {
+    width: 150px;
+    height: 195px;
+
+    right: 15px;
+    top: 35px;
+  }
+
+  .floating-photo:nth-child(5) {
+    width: 135px;
+    height: 170px;
+
+    right: 145px;
+    top: 290px;
+  }
+
+  .floating-photo:nth-child(6) {
+    width: 160px;
+    height: 120px;
+
+    right: 20px;
+    bottom: 165px;
+  }
+}
+
+
+/* =========================================
+   MOBIEL
+
+   Alleen de bovenste foto's blijven staan.
+   Anders wordt het te druk rond de titel
+   en de kat.
+========================================= */
+
+@media (max-width: 700px) {
+
+  .floating-photo {
+    border-width: 4px;
+    border-radius: 11px;
+  }
+
+  .floating-photo:nth-child(1) {
+    width: 105px;
+    height: 140px;
+
+    left: -25px;
+    top: 25px;
+  }
+
+  .floating-photo:nth-child(2) {
+    display: none;
+  }
+
+  .floating-photo:nth-child(3) {
+    display: none;
+  }
+
+  .floating-photo:nth-child(4) {
+    width: 105px;
+    height: 140px;
+
+    right: -25px;
+    top: 25px;
+  }
+
+  .floating-photo:nth-child(5) {
+    display: none;
+  }
+
+  .floating-photo:nth-child(6) {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   ANIMATIES UITSCHAKELEN VOOR GEBRUIKERS
+   DIE MINDER BEWEGING HEBBEN INGESTELD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .floating-photo {
+    opacity: 0.96;
+
+    transition:
+      opacity 0.65s ease,
+      box-shadow 0.3s ease;
+  }
+}
+
+
+.floating-photo.photo-fading {
+  opacity: 0;
+}

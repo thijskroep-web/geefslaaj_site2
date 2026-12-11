@@ -1,0 +1,177 @@
+.upper-world {
+
+  position: relative;
+
+  min-height: 300vh;
+  min-width: 100vh;
+
+  background: #000;
+}
+
+.hero-layer {
+
+  position: sticky;
+
+  top: 0;
+
+  height: 100vh;
+  width: 100%;
+
+  background-image:
+    url("https://i.imgur.com/JUJu2Nj.png");
+
+  background-size: cover;
+  background-position: center;
+
+  z-index: 1;
+}
+
+.hero-content {
+
+  position: absolute;
+
+  inset: 0;
+
+  height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 2;
+}
+
+.hero-content h1 {
+
+  font-size: clamp(80px,12vw,200px);
+
+  color: white;
+
+  margin: 0;
+}
+
+.hero-content p {
+
+  color: #7ed957;
+
+  font-size: 28px;
+}
+
+.scroll-content {
+
+  position: relative;
+
+  z-index: 3;
+}
+
+.quote {
+
+  height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: clamp(40px,6vw,100px);
+
+  color: white;
+}
+
+.enter-festival {
+
+  color: #f4bc42;
+}
+
+.floating-photos {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 10;
+}
+
+.floating-photo {
+  position: absolute;
+
+  width: 280px;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 25px 50px rgba(0,0,0,.5);
+
+  opacity: 0.9;
+}
+
+.photo-1 {
+  top: 12%;
+  left: 4%;
+
+  animation: float1 9s ease-in-out infinite;
+}
+
+.photo-2 {
+  top: 18%;
+  right: 4%;
+
+  animation: float2 11s ease-in-out infinite;
+}
+
+.photo-3 {
+  top: 60%;
+  left: 12%;
+
+  animation: float3 10s ease-in-out infinite;
+}
+
+.photo-4 {
+  top: 65%;
+  right: 10%;
+
+  animation: float4 13s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%,100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-25px) rotate(-5deg);
+  }
+}
+
+@keyframes float2 {
+  0%,100% {
+    transform: translateY(0) rotate(6deg);
+  }
+
+  50% {
+    transform: translateY(-35px) rotate(8deg);
+  }
+}
+
+@keyframes float3 {
+  0%,100% {
+    transform: translateY(0) rotate(7deg);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(4deg);
+  }
+}
+
+@keyframes float4 {
+  0%,100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+
+  50% {
+    transform: translateY(-40px) rotate(-3deg);
+  }
+}

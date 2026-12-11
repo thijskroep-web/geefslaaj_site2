@@ -1,0 +1,166 @@
+.anne-drank-page {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  padding:
+    calc(var(--navbar-height) + 25px)
+    30px
+    25px;
+
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      rgba(126, 217, 81, 0.9) 0%,
+      rgba(73, 173, 73, 0.85) 38%,
+      rgba(44, 137, 62, 0.95) 100%
+    );
+
+  color: #f8f2e6;
+}
+
+.anne-drank-hero {
+  width: min(1150px, 100%);
+  height: 100%;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.anne-drank-label {
+  margin-bottom: 8px;
+
+  color: #f8f2e6;
+
+  font-size: 0.8rem;
+  font-weight: 900;
+
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.anne-drank-hero h1 {
+  margin: 0 0 8px;
+
+  color: #ffc83d;
+
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 900;
+
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+
+  text-shadow:
+    0 5px 0 #236d3c,
+    0 9px 0 #174f2d,
+    0 14px 24px rgba(0, 0, 0, 0.28);
+}
+
+.anne-drank-hero > p {
+  margin-top: 12px;
+  margin-bottom: 22px;
+
+  color: rgba(248, 242, 230, 0.9);
+
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.anne-drank-video {
+  width: min(900px, 90vw);
+
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  border: 6px solid #f8f2e6;
+  border-radius: 22px;
+
+  background: #101010;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.32);
+}
+
+.anne-drank-video iframe,
+.anne-drank-video video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: 0;
+
+  object-fit: cover;
+}
+
+.anne-drank-video-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  color: #f8f2e6;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(89, 179, 98, 0.25),
+      transparent 45%
+    ),
+    #101010;
+}
+
+.anne-drank-video-placeholder span {
+  width: 80px;
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #101010;
+  background: #ffc83d;
+
+  font-size: 2rem;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.anne-drank-video-placeholder strong {
+  font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+  .anne-drank-page {
+    padding:
+      calc(var(--navbar-height) + 20px)
+      14px
+      20px;
+  }
+
+  .anne-drank-hero h1 {
+    font-size: 4rem;
+  }
+
+  .anne-drank-video {
+    width: 100%;
+
+    border-width: 4px;
+    border-radius: 16px;
+  }
+}

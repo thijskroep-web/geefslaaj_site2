@@ -1,0 +1,155 @@
+.falling-slaaj {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.slaaj-leaf {
+  position: absolute;
+
+  top: -70px;
+
+  opacity: 0.32;
+
+  font-size: 26px;
+
+  filter:
+  drop-shadow(
+    0 3px 5px rgba(21, 100, 40, 0.25))
+    saturate(1.15);
+
+  animation-name: slaajFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.slaaj-leaf-1 {
+  left: 4%;
+  animation-duration: 18s;
+  animation-delay: -2s;
+}
+
+.slaaj-leaf-2 {
+  left: 13%;
+  animation-duration: 23s;
+  animation-delay: -14s;
+  font-size: 20px;
+}
+
+.slaaj-leaf-3 {
+  left: 23%;
+  animation-duration: 20s;
+  animation-delay: -7s;
+  font-size: 30px;
+}
+
+.slaaj-leaf-4 {
+  left: 34%;
+  animation-duration: 26s;
+  animation-delay: -19s;
+  font-size: 18px;
+}
+
+.slaaj-leaf-5 {
+  left: 43%;
+  animation-duration: 22s;
+  animation-delay: -10s;
+}
+
+.slaaj-leaf-6 {
+  left: 52%;
+  animation-duration: 25s;
+  animation-delay: -4s;
+  font-size: 19px;
+}
+
+.slaaj-leaf-7 {
+  left: 61%;
+  animation-duration: 19s;
+  animation-delay: -16s;
+  font-size: 28px;
+}
+
+.slaaj-leaf-8 {
+  left: 69%;
+  animation-duration: 24s;
+  animation-delay: -8s;
+  font-size: 21px;
+}
+
+.slaaj-leaf-9 {
+  left: 77%;
+  animation-duration: 21s;
+  animation-delay: -18s;
+}
+
+.slaaj-leaf-10 {
+  left: 84%;
+  animation-duration: 27s;
+  animation-delay: -12s;
+  font-size: 18px;
+}
+
+.slaaj-leaf-11 {
+  left: 91%;
+  animation-duration: 20s;
+  animation-delay: -5s;
+  font-size: 29px;
+}
+
+.slaaj-leaf-12 {
+  left: 97%;
+  animation-duration: 24s;
+  animation-delay: -21s;
+  font-size: 21px;
+}
+
+@keyframes slaajFall {
+  0% {
+    transform:
+      translate3d(0, -80px, 0)
+      rotate(0deg);
+  }
+
+  25% {
+    transform:
+      translate3d(30px, 25vh, 0)
+      rotate(90deg);
+  }
+
+  50% {
+    transform:
+      translate3d(-20px, 50vh, 0)
+      rotate(180deg);
+  }
+
+  75% {
+    transform:
+      translate3d(35px, 75vh, 0)
+      rotate(270deg);
+  }
+
+  100% {
+    transform:
+      translate3d(-15px, 110vh, 0)
+      rotate(360deg);
+  }
+}
+
+
+@media (max-width: 700px) {
+  .slaaj-leaf:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slaaj-leaf {
+    display: none;
+  }
+}

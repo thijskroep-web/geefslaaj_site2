@@ -1,0 +1,1227 @@
+/* ========================================
+   GEEF SLAAJ - RESULTS
+======================================== */
+
+.results-page {
+  --results-green: #59b362;
+  --results-green-dark: #3e8647;
+  --results-yellow: #f4bc42;
+  --results-text: #222222;
+  --results-muted: #6b7280;
+  --results-border: #e5e7eb;
+  --results-white: #ffffff;
+
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  padding:
+    calc(var(--navbar-height) + 24px)
+    28px
+    24px;
+
+  background: linear-gradient(
+    160deg,
+    #59b362 0%,
+    #f3f4f6 100%
+  );
+
+  color: var(--results-text);
+}
+
+
+/* ========================================
+   HOOFDLAYOUT
+======================================== */
+
+.results-content {
+  width: min(1500px, 100%);
+  height: 100%;
+
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(320px, 0.7fr);
+
+  gap: 24px;
+
+  overflow: hidden;
+}
+
+.results-column {
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: var(--results-white);
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 16px 40px
+    rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================
+   TOP 100 KOLOM
+======================================== */
+
+.results-top100 {
+  padding: 20px;
+}
+
+.results-header {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 18px;
+}
+
+.results-header h1 {
+  margin: 0;
+
+  color: var(--results-text);
+
+  font-size: clamp(
+    2rem,
+    4vw,
+    3.5rem
+  );
+
+  line-height: 1;
+}
+
+.results-header .page-label {
+  margin-bottom: 8px;
+
+  color: var(--results-green-dark);
+}
+
+
+/* ========================================
+   ZOEKEN + JAAR
+======================================== */
+
+.results-controls {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.results-controls input {
+  width: 260px;
+
+  padding: 11px 14px;
+
+  border:
+    1px solid
+    var(--results-border);
+
+  border-radius: 10px;
+
+  color: var(--results-text);
+  background: white;
+
+  font-size: 0.9rem;
+
+  outline: none;
+}
+
+.results-controls input:focus {
+  border-color:
+    var(--results-green);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(89, 179, 98, 0.15);
+}
+
+.results-controls select {
+  padding: 11px 34px 11px 14px;
+
+  border:
+    1px solid
+    var(--results-border);
+
+  border-radius: 10px;
+
+  color: var(--results-text);
+  background: white;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* ========================================
+   RESULTATENLIJST
+======================================== */
+
+.results-list {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding-right: 5px;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--results-green)
+    transparent;
+}
+
+.results-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.results-list::-webkit-scrollbar-thumb {
+  background:
+    var(--results-green);
+
+  border-radius: 999px;
+}
+
+.results-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* ========================================
+   RESULT ROW
+======================================== */
+
+.result-row {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 11px 10px;
+
+  border-bottom:
+    1px solid
+    var(--results-border);
+
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.result-row:hover {
+  background: #f8fbf8;
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-row.top-rank {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(244, 188, 66, 0.12),
+      transparent
+    );
+}
+
+
+/* ========================================
+   RANK
+======================================== */
+
+.rank-box {
+  width: 58px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 4px;
+}
+
+.rank {
+  min-width: 42px;
+
+  padding: 6px 8px;
+
+  border-radius: 8px;
+
+  color: var(--results-text);
+  background: #eeeeee;
+
+  text-align: center;
+
+  font-weight: 900;
+}
+
+.top-rank .rank {
+  background:
+    rgba(244, 188, 66, 0.28);
+}
+
+
+/* ========================================
+   POSITIEWIJZIGING
+======================================== */
+
+.change {
+  padding: 2px 6px;
+
+  border-radius: 5px;
+
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.change.up {
+  color: white;
+  background: #22c55e;
+}
+
+.change.down {
+  color: white;
+  background: #ef4444;
+}
+
+.change.same {
+  color: white;
+  background: #9ca3af;
+}
+
+.change.new {
+  color: white;
+  background: #3b82f6;
+}
+
+
+/* ========================================
+   COVER
+======================================== */
+
+.result-cover {
+  width: 62px;
+  height: 62px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  object-fit: cover;
+
+  background: #eeeeee;
+}
+
+
+/* ========================================
+   NUMMERINFO
+======================================== */
+
+.result-meta {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.result-title {
+  overflow: hidden;
+
+  color: var(--results-text);
+
+  font-size: 0.98rem;
+  font-weight: 800;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-artist {
+  overflow: hidden;
+
+  margin-top: 2px;
+
+  color: var(--results-muted);
+
+  font-size: 0.85rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-stats {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  margin-top: 5px;
+
+  color: #555555;
+
+  font-size: 0.73rem;
+}
+
+
+/* ========================================
+   PREVIEW
+======================================== */
+
+.result-actions {
+  flex-shrink: 0;
+}
+
+.result-actions .btn {
+  padding: 8px 10px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  color: white;
+  background:
+    var(--results-green);
+
+  font-size: 0.76rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.result-actions .btn:hover:not(.disabled) {
+  background:
+    var(--results-green-dark);
+
+  transform:
+    translateY(-1px);
+}
+
+.result-actions .btn.disabled {
+  color: #666666;
+  background: #dddddd;
+
+  cursor: not-allowed;
+}
+
+.result-actions .preview-btn.playing {
+  background:
+    var(--results-yellow);
+
+  color: var(--results-black);
+}
+
+
+/* ========================================
+   MELDINGEN
+======================================== */
+
+.results-message {
+  margin: auto;
+
+  padding: 40px 20px;
+
+  color: var(--results-muted);
+
+  text-align: center;
+}
+
+.results-error {
+  color: #b91c1c;
+
+  background: #fef2f2;
+
+  border-radius: 12px;
+}
+
+
+/* ========================================
+   STATISTIEKEN KOLOM
+======================================== */
+
+.results-stats {
+  min-width: 0;
+
+  padding: 20px;
+
+  overflow-y: auto;
+
+  background:
+    linear-gradient(
+      180deg,
+      #eef7ee,
+      #ddeedd
+    );
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--results-green)
+    transparent;
+}
+
+.results-stats::-webkit-scrollbar {
+  width: 7px;
+}
+
+.results-stats::-webkit-scrollbar-thumb {
+  background:
+    var(--results-green);
+
+  border-radius: 999px;
+}
+
+.statistics {
+  width: 100%;
+
+  color: var(--results-text);
+}
+
+.statistics h2 {
+  margin:
+    0
+    0
+    18px;
+
+  color: var(--results-text);
+
+  font-size: 1.6rem;
+}
+
+.statistics h3 {
+  margin:
+    0
+    0
+    14px;
+
+  color: var(--results-text);
+}
+
+.statistics h4 {
+  margin:
+    -8px
+    0
+    15px;
+
+  color: var(--results-muted);
+
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+
+/* ========================================
+   STATISTIEKEN MENU
+======================================== */
+
+.stats-menu {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(145px, 1fr)
+    );
+
+  gap: 10px;
+}
+
+.stats-menu button {
+  min-height: 66px;
+
+  padding: 12px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  color: #c6f6dc;
+  background: #0e261d;
+
+  text-align: left;
+
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.stats-menu button:hover {
+  color: #173f28;
+  background:
+    var(--results-yellow);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* ========================================
+   TERUGKNOP
+======================================== */
+
+.stats-back {
+  margin-bottom: 14px;
+
+  padding: 8px 14px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  color: #c6f6dc;
+  background: #0e261d;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.stats-back:hover {
+  color: #173f28;
+  background:
+    var(--results-yellow);
+}
+
+
+/* ========================================
+   STATISTIEKBLOKKEN
+======================================== */
+
+.stat-block {
+  margin-bottom: 22px;
+}
+
+.stat-row {
+  padding: 9px 0;
+
+  border-bottom:
+    1px solid
+    rgba(0, 0, 0, 0.08);
+
+  color: var(--results-text);
+
+  font-size: 0.88rem;
+}
+
+.stat-meta {
+  margin-top: 3px;
+
+  color: var(--results-muted);
+
+  font-size: 0.75rem;
+}
+
+
+/* ========================================
+   ALGEMEEN DASHBOARD
+======================================== */
+
+.stats-dashboard {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 11px;
+
+  margin-bottom: 14px;
+}
+
+.stat-tile {
+  min-height: 110px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 10px;
+
+  border-radius: 16px;
+
+  background: white;
+
+  text-align: center;
+
+  box-shadow:
+    0 5px 16px
+    rgba(0, 0, 0, 0.07);
+}
+
+.stat-title {
+  color: #555555;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.stat-icon {
+  display: block;
+
+  margin: 6px 0;
+
+  font-size: 1.5rem;
+}
+
+.stat-value {
+  color: #111111;
+
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stat-sub {
+  margin-top: 6px;
+
+  color: #777777;
+
+  font-size: 0.7rem;
+}
+
+
+/* ========================================
+   JAARGRAFIEK
+======================================== */
+
+.year-chart {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-top: 10px;
+}
+
+.year-row {
+  display: grid;
+
+  grid-template-columns:
+    46px
+    minmax(0, 1fr)
+    32px;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.year-label {
+  color: #555555;
+
+  font-size: 0.75rem;
+}
+
+.year-bar-wrapper {
+  width: 100%;
+  height: 12px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #dfe8df;
+}
+
+.year-bar {
+  height: 100%;
+  min-width: 2px;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--results-green),
+      var(--results-green-dark)
+    );
+}
+
+.year-count {
+  color: #666666;
+
+  font-size: 0.72rem;
+
+  text-align: right;
+}
+
+
+/* ========================================
+   INDIVIDUELE LIJST
+======================================== */
+
+.individual-row {
+  display: flex;
+
+  gap: 10px;
+
+  padding: 8px 0;
+
+  border-bottom:
+    1px solid
+    rgba(0, 0, 0, 0.07);
+}
+
+.individual-rank {
+  width: 30px;
+
+  flex-shrink: 0;
+
+  color:
+    var(--results-green-dark);
+
+  text-align: right;
+
+  font-weight: 900;
+}
+
+.individual-text {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.individual-title {
+  overflow: hidden;
+
+  color: var(--results-text);
+
+  font-weight: 700;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.individual-artist {
+  overflow: hidden;
+
+  color:
+    var(--results-muted);
+
+  font-size: 0.8rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   TAAL PIE CHART
+======================================== */
+
+.language-chart-sticky {
+  margin: 14px 0;
+}
+
+.pie-chart-wrapper {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+.pie-chart {
+  flex-shrink: 0;
+
+  transform: rotate(-90deg);
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  font-size: 0.74rem;
+}
+
+.pie-legend-item {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.pie-legend-color {
+  width: 11px;
+  height: 11px;
+
+  flex-shrink: 0;
+
+  border-radius: 3px;
+}
+
+.pie-legend-label {
+  color: #444444;
+}
+
+
+/* ========================================
+   TAAL PODIUM
+======================================== */
+
+.language-podium {
+  min-height: 190px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.podium-block {
+  position: relative;
+
+  width: 82px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 34px 6px 10px;
+
+  border-radius:
+    14px 14px 7px 7px;
+
+  color: #222222;
+
+  text-align: center;
+
+  box-shadow:
+    0 8px 18px
+    rgba(0, 0, 0, 0.15);
+}
+
+.place-1 {
+  order: 2;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffd700,
+      #eabf00
+    );
+}
+
+.place-2 {
+  order: 1;
+
+  background:
+    linear-gradient(
+      180deg,
+      #eeeeee,
+      #bbbbbb
+    );
+}
+
+.place-3 {
+  order: 3;
+
+  background:
+    linear-gradient(
+      180deg,
+      #cd7f32,
+      #a7642d
+    );
+}
+
+.podium-block .medal {
+  font-size: 1.4rem;
+}
+
+.podium-block .flag {
+  position: absolute;
+
+  top: 8px;
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+}
+
+.podium-block .language {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.podium-block .count {
+  margin-top: 3px;
+
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+
+/* ========================================
+   LANDEN
+======================================== */
+
+.country-row {
+  display: grid;
+
+  grid-template-columns:
+    26px
+    minmax(80px, 1fr)
+    minmax(60px, 1fr)
+    30px;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 7px;
+
+  color: var(--results-text);
+
+  font-size: 0.78rem;
+}
+
+.country-row .flag {
+  width: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.country-name {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.country-bar {
+  height: 10px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #dfe8df;
+}
+
+.country-bar > div {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--results-green),
+      var(--results-green-dark)
+    );
+}
+
+.country-row .count {
+  text-align: right;
+
+  font-weight: 700;
+}
+
+
+/* ========================================
+   STATISTIEKEN SELECT / INPUT
+======================================== */
+
+.statistics select,
+.statistics input[type="number"] {
+  padding: 8px;
+
+  border:
+    1px solid
+    var(--results-border);
+
+  border-radius: 8px;
+
+  color: var(--results-text);
+  background: white;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1050px) {
+  .results-content {
+    grid-template-columns:
+      minmax(0, 1fr)
+      300px;
+
+    gap: 14px;
+  }
+
+  .results-stats {
+    padding: 15px;
+  }
+
+  .results-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .results-controls {
+    width: 100%;
+  }
+
+  .results-controls input {
+    flex: 1;
+
+    width: auto;
+  }
+}
+
+
+/* ========================================
+   MOBIEL
+======================================== */
+
+@media (max-width: 768px) {
+  .results-page {
+    padding:
+      calc(var(--navbar-height) + 12px)
+      0
+      0;
+  }
+
+  .results-content {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+  }
+
+  .results-top100 {
+    height: 100%;
+
+    padding: 14px 10px;
+
+    border-radius: 0;
+  }
+
+  .results-stats {
+    display: none;
+  }
+
+  .results-header {
+    margin-bottom: 10px;
+  }
+
+  .results-header h1 {
+    font-size: 2rem;
+  }
+
+  .results-controls {
+    display: grid;
+
+    grid-template-columns:
+      1fr auto;
+  }
+
+  .results-controls input {
+    width: 100%;
+  }
+
+  .result-row {
+    gap: 8px;
+
+    padding: 8px 4px;
+  }
+
+  .rank-box {
+    width: 43px;
+  }
+
+  .rank {
+    min-width: 36px;
+
+    padding: 5px;
+
+    font-size: 0.8rem;
+  }
+
+  .change {
+    font-size: 0.58rem;
+  }
+
+  .result-cover {
+    width: 48px;
+    height: 48px;
+  }
+
+  .result-title {
+    font-size: 0.86rem;
+  }
+
+  .result-artist {
+    font-size: 0.74rem;
+  }
+
+  .result-stats {
+    font-size: 0.64rem;
+  }
+
+  .result-actions .btn {
+    padding: 6px 7px;
+
+    font-size: 0.65rem;
+  }
+}
+
+.results-year-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 18px;
+
+  border-radius: 10px;
+
+  background: #3e8647;
+  color: #ffffff;
+
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}

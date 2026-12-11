@@ -1,0 +1,329 @@
+.drunk-cat {
+  position: fixed;
+  left: -240px;
+  bottom: 32px;
+  width: 190px;
+  height: 150px;
+  z-index: 2000;
+
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+
+  animation: catWalkAcross 24s linear infinite;
+}
+
+.drunk-cat:hover {
+  filter: drop-shadow(0 0 18px rgba(244, 188, 66, 0.8));
+}
+
+.cat-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  animation: catBob 0.7s ease-in-out infinite alternate;
+}
+
+.cat-wobble {
+  transform-origin: 110px 100px;
+  animation: drunkWobble 1.8s ease-in-out infinite;
+}
+
+.cat-shadow {
+  fill: rgba(0, 0, 0, 0.45);
+  animation: shadowPulse 0.7s ease-in-out infinite alternate;
+}
+
+.cat-body,
+.cat-face,
+.cat-ear {
+  fill: #f4bc42;
+  stroke: #101010;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.cat-eye {
+  fill: #101010;
+}
+
+.sleepy-eye {
+  animation: sleepyBlink 2.6s ease-in-out infinite;
+}
+
+.cat-whisker {
+  fill: none;
+  stroke: #101010;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cat-leg path,
+.cat-arm path {
+  fill: none;
+  stroke: #101010;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.cat-leg {
+  transform-origin: center top;
+}
+
+.leg-one {
+  animation: legSwingOne 0.42s ease-in-out infinite alternate;
+}
+
+.leg-two {
+  animation: legSwingTwo 0.42s ease-in-out infinite alternate;
+}
+
+.leg-three {
+  animation: legSwingTwo 0.42s ease-in-out infinite alternate;
+}
+
+.leg-four {
+  animation: legSwingOne 0.42s ease-in-out infinite alternate;
+}
+
+.cat-tail {
+  transform-origin: 155px 94px;
+  animation: tailSwing 1.1s ease-in-out infinite alternate;
+}
+
+.cat-head {
+  transform-origin: 96px 78px;
+  animation: headWobble 1.4s ease-in-out infinite;
+}
+
+.cat-bottle {
+  transform-origin: 151px 86px;
+}
+
+.bottle-body {
+  fill: #14532d;
+  stroke: #101010;
+  stroke-width: 5;
+}
+
+.bottle-neck {
+  fill: #14532d;
+  stroke: #101010;
+  stroke-width: 5;
+}
+
+.bottle-label {
+  fill: #7ed957;
+  stroke: #101010;
+  stroke-width: 3;
+}
+
+.cat-bubble {
+  position: absolute;
+  left: 70px;
+  top: -18px;
+
+  padding: 8px 12px;
+  border-radius: 999px;
+
+  background: #f8f2e6;
+  color: #101010;
+
+  font-size: 0.78rem;
+  font-weight: 900;
+  white-space: nowrap;
+
+  opacity: 0;
+  transform: translateY(8px) rotate(-5deg);
+  transition: 0.25s ease;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.drunk-cat:hover .cat-bubble,
+.drunk-cat.is-sipping .cat-bubble {
+  opacity: 1;
+  transform: translateY(0) rotate(-5deg);
+}
+
+.drunk-cat.is-sipping {
+  animation-play-state: paused;
+}
+
+.drunk-cat.is-sipping .cat-bottle {
+  animation: drinkTilt 1.4s ease-in-out;
+}
+
+.drunk-cat.is-sipping .cat-head {
+  animation: sipNod 1.4s ease-in-out;
+}
+
+.drunk-cat.is-sipping .cat-wobble {
+  animation: bigDrunkWobble 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes catWalkAcross {
+  0% {
+    transform: translateX(0) rotate(-2deg);
+  }
+
+  15% {
+    transform: translateX(calc(20vw + 40px)) rotate(3deg);
+  }
+
+  35% {
+    transform: translateX(calc(45vw + 40px)) rotate(-4deg);
+  }
+
+  55% {
+    transform: translateX(calc(70vw + 40px)) rotate(4deg);
+  }
+
+  80% {
+    transform: translateX(calc(95vw + 40px)) rotate(-3deg);
+  }
+
+  100% {
+    transform: translateX(calc(100vw + 260px)) rotate(2deg);
+  }
+}
+
+@keyframes catBob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes drunkWobble {
+  0% {
+    transform: rotate(-2deg);
+  }
+
+  45% {
+    transform: rotate(3deg);
+  }
+
+  100% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes bigDrunkWobble {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes legSwingOne {
+  from {
+    transform: rotate(18deg);
+  }
+
+  to {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes legSwingTwo {
+  from {
+    transform: rotate(-18deg);
+  }
+
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes tailSwing {
+  from {
+    transform: rotate(-10deg);
+  }
+
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes headWobble {
+  0% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+
+  100% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes sleepyBlink {
+  0%,
+  85%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  90% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes shadowPulse {
+  from {
+    transform: scaleX(1);
+    opacity: 0.35;
+  }
+
+  to {
+    transform: scaleX(0.82);
+    opacity: 0.22;
+  }
+}
+
+@keyframes drinkTilt {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  35% {
+    transform: rotate(-42deg) translate(-8px, -12px);
+  }
+
+  70% {
+    transform: rotate(-42deg) translate(-8px, -12px);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes sipNod {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  35% {
+    transform: rotate(-12deg) translateY(4px);
+  }
+
+  70% {
+    transform: rotate(-12deg) translateY(4px);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}

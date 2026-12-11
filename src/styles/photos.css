@@ -1,0 +1,367 @@
+/* ========================================
+   GEEF SLAAJ - FOTOALBUMS
+======================================== */
+
+.photos-page {
+  width: 100%;
+  min-height: 100vh;
+
+  padding:
+    calc(var(--navbar-height) + 35px)
+    40px
+    60px;
+
+  background:
+    linear-gradient(
+      160deg,
+      #59b362 0%,
+      #d7ead8 55%,
+      #f3f4f6 100%
+    );
+}
+
+
+/* ========================================
+   ALBUMGRID
+======================================== */
+
+.photo-albums {
+  width: min(1450px, 100%);
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 26px;
+}
+
+
+/* ========================================
+   ALBUMTEGEL
+======================================== */
+
+.photo-album {
+  min-width: 0;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.7);
+
+  border-radius: 22px;
+
+  background: #ffffff;
+
+  color: #222222;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 12px 30px
+    rgba(27, 78, 39, 0.14);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.photo-album:hover {
+  transform:
+    translateY(-7px);
+
+  border-color:
+    rgba(89, 179, 98, 0.8);
+
+  box-shadow:
+    0 22px 42px
+    rgba(27, 78, 39, 0.23);
+}
+
+
+/* ========================================
+   COVER
+======================================== */
+
+.photo-album-cover {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+
+  background: #dfe9df;
+}
+
+.photo-album-cover img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.45s ease,
+    filter 0.45s ease;
+}
+
+.photo-album:hover
+.photo-album-cover img {
+  transform: scale(1.055);
+
+  filter:
+    saturate(1.08);
+}
+
+
+/* ========================================
+   JAARTAL
+======================================== */
+
+.photo-album-year {
+  position: absolute;
+
+  top: 16px;
+  right: 16px;
+
+  z-index: 3;
+
+  padding:
+    7px
+    13px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.25);
+
+  border-radius: 999px;
+
+  background:
+    rgba(29, 93, 51, 0.88);
+
+  color: #ffffff;
+
+  font-size: 0.78rem;
+  font-weight: 900;
+
+  box-shadow:
+    0 4px 12px
+    rgba(0, 0, 0, 0.2);
+
+  backdrop-filter:
+    blur(7px);
+}
+
+
+/* ========================================
+   HOVER OVERLAY OP FOTO
+======================================== */
+
+.photo-album-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      180deg,
+      transparent 55%,
+      rgba(15, 55, 29, 0.36)
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity 0.25s ease;
+}
+
+.photo-album:hover
+.photo-album-overlay {
+  opacity: 1;
+}
+
+.album-photo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.92);
+
+  font-size: 1.7rem;
+
+  box-shadow:
+    0 8px 22px
+    rgba(0, 0, 0, 0.22);
+
+  transform:
+    translateY(12px)
+    scale(0.9);
+
+  transition:
+    transform 0.25s ease;
+}
+
+.photo-album:hover
+.album-photo-icon {
+  transform:
+    translateY(0)
+    scale(1);
+}
+
+
+/* ========================================
+   ONDERKANT ALBUM
+======================================== */
+
+.photo-album-info {
+  min-height: 94px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding:
+    18px
+    20px;
+
+  background: #ffffff;
+}
+
+.photo-album-info h2 {
+  margin: 0;
+
+  color: #25352a;
+
+  font-size: 1.2rem;
+  font-weight: 900;
+
+  line-height: 1.2;
+}
+
+.photo-album-info p {
+  margin:
+    5px
+    0
+    0;
+
+  color: #778078;
+
+  font-size: 0.78rem;
+}
+
+
+/* ========================================
+   PIJL
+======================================== */
+
+.photo-album-arrow {
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #59b362;
+
+  color: #ffffff;
+
+  font-size: 1.25rem;
+  font-weight: 900;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.photo-album:hover
+.photo-album-arrow {
+  transform:
+    translateX(4px);
+
+  background: #3e8647;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+  .photo-albums {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+
+    gap: 20px;
+  }
+}
+
+
+/* ========================================
+   MOBIEL
+======================================== */
+
+@media (max-width: 650px) {
+  .photos-page {
+    padding:
+      calc(var(--navbar-height) + 20px)
+      14px
+      30px;
+  }
+
+  .photo-albums {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .photo-album {
+    border-radius: 18px;
+  }
+
+  .photo-album-info {
+    min-height: 82px;
+
+    padding:
+      15px
+      16px;
+  }
+
+  .photo-album-info h2 {
+    font-size: 1.05rem;
+  }
+}

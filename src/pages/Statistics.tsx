@@ -1101,7 +1101,7 @@ export default function Statistics({
                       className="year-bar"
                       style={{
                         width: `${Math.min(
-                          count * 26,
+                          count * 10,
                           100,
                         )}%`,
                       }}
